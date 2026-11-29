@@ -4,7 +4,7 @@ author: "Brandon Sanderson"
 series: "Skyward"
 order: 4.0
 read: true
-listened: true
+listened: false
 genres: ["Science Fiction"]
 kind: "Book"
 cover: "/covers/brandon-sanderson-defiant.jpg"
