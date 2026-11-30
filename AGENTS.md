@@ -30,6 +30,20 @@ if any, live alongside it (e.g. `.github/copilot-instructions.md`, `.github/inst
 - Do not open audio content or embedded metadata during a filenames-only inventory. Online-only reads may download audio.
 - Keep descriptions premise-focused. Never reveal resolutions, surprise identities, or earlier-volume outcomes.
 
+## Cover Artwork
+
+- For missing covers, search online for a suitable existing cover first. If none is available, research the story's
+  premise, generate spoiler-free cover artwork, and use it in the library.
+- Use flat front-cover artwork rather than a 3D book mockup.
+- Research for a cover informs the artwork; do not change the book's description as part of a cover update.
+
+## Reading, Listening, and Queue Status
+
+- Display three independent status icons: a book for read, headphones for listened, and a list for queued.
+- Each icon is green when its status is true and gray otherwise. Provide accessible labels and hover text.
+- Queue membership tracks the owner's TODO list independently of reading and listening history, including rereads.
+  Preserve it unless the owner requests a change; do not infer queue membership from unread or unlistened status.
+
 ---
 
 ## Interaction Conventions
@@ -37,6 +51,8 @@ if any, live alongside it (e.g. `.github/copilot-instructions.md`, `.github/inst
 - Be direct. Implement changes rather than only describing them when the intent is clear.
 - Keep explanations brief; expand only for complex work or when asked.
 - Do not auto-open generated files (reports, HTML) — just report the path.
+- Present proposed catalog deletions as a readable bulleted list of book titles in chat, rather than requiring the
+  owner to inspect a file or cover-image filenames. Obtain the per-file confirmation required below before deleting.
 
 ---
 
@@ -46,14 +62,17 @@ You may use **read-only** git commands:
 
 - `git status`, `git log`, `git show`, `git diff`, `git grep`, `git blame`
 
-You are **NOT allowed** to modify repository state without explicit user request:
+The owner has given standing permission to **stage, commit, and push completed, validated library changes**.
+Do this automatically for requested work, using the existing remote and normal project workflow. Include only
+relevant changes and preserve unrelated work. No fresh confirmation is needed for these routine commits and pushes.
 
-- `git add`, `git commit`, `git push`
+Other repository-state changes still require an explicit user request, including:
+
 - `git checkout -b`, branch creation/deletion, `git tag`
 - `git restore`, `git checkout --`, `git reset`, `git revert`, `git clean`, `git stash`
-- Any git command that writes, stages, commits, merges, rebases, pushes, or discards changes
+- Merging, rebasing, force-pushing, or discarding changes
 
-Your role is to generate and edit code, not to apply it to version control or discard uncommitted work.
+Standing commit/push permission does not authorize file deletion or discarding uncommitted work.
 
 ---
 
